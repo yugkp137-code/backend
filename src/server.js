@@ -25,6 +25,10 @@ app.use("/api/bookings", requireAuth, bookingsRoutes);
 app.use("/api/profile", requireAuth, profilesRoutes);
 app.use("/api/notifications", requireAuth, notificationsRoutes);
 
-
+if (import.meta.url === `file://${process.argv[1]}`) {
+  app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+  });
+}
 
 export default app;
